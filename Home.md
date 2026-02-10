@@ -19,7 +19,6 @@ Welcome to the Trishul-SNMP documentation! 🔱
 - [Architecture Overview](Architecture-Overview) - System design
 - [API Reference](API-Reference) - REST API documentation
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
-- [Performance Tuning](Performance-Tuning) - Optimization tips
 
 ### Development
 - [Contributing Guide](../blob/main/CONTRIBUTING.md) - How to contribute
