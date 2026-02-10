@@ -1,0 +1,404 @@
+# MIB Manager Guide
+
+Complete guide to managing MIB files.
+
+## Overview
+
+MIB Manager handles:
+- ✅ Upload MIB files
+- ✅ Validate syntax
+- ✅ Resolve dependencies
+- ✅ Enumerate traps
+- ✅ View statistics
+- ✅ Delete MIBs
+
+## Quick Start
+
+1. Go to **MIB Manager** page
+2. Click **Upload MIB**
+3. Select or drag MIB file
+4. Wait for validation ✅
+5. See MIB in list
+
+## Uploading MIBs
+
+### Drag and Drop
+
+1. Click **Upload MIB** button
+2. Drag `.txt` or `.mib` file
+3. Drop in upload area
+4. Validation starts automatically
+
+### File Selection
+
+1. Click **Upload MIB** button
+2. Click **Select File**
+3. Choose MIB file
+4. Click **Open**
+5. Validation starts
+
+### Supported Formats
+
+- ✅ `.txt` (most common)
+- ✅ `.mib`
+- ✅ `.my`
+- ✅ Plain text with SMIv1/SMIv2 syntax
+
+## Validation
+
+### Automatic Checks
+
+**Syntax validation:**
+- ASN.1 syntax
+- SMI compliance
+- IMPORTS clause
+- Object definitions
+
+**Dependency resolution:**
+- Checks IMPORTS
+- Verifies dependencies loaded
+- Shows missing dependencies
+
+### Validation Results
+
+**Success (✅):**
+```
+✅ IF-MIB validated successfully
+   Objects: 126
+   Imports: SNMPv2-SMI, SNMPv2-TC, SNMPv2-CONF
+   Traps: 2 (linkDown, linkUp)
+```
+
+**Failure (❌):**
+```
+❌ CISCO-PRODUCTS-MIB validation failed
+   Error: Missing dependency: CISCO-SMI
+   Solution: Upload CISCO-SMI first
+```
+
+## MIB List
+
+### Displayed Information
+
+**For each MIB:**
+- Module name (IF-MIB)
+- Object count (126 objects)
+- Import count (3 imports)
+- Trap count (2 traps)
+- Actions (View, Delete)
+
+### View Details
+
+**Click MIB to see:**
+- Full module name
+- Description
+- All imported modules
+- All defined objects
+- All notification types (traps)
+- File size
+- Upload date
+
+### Statistics
+
+**Dashboard shows:**
+- Total MIBs loaded
+- Total objects
+- Total traps
+- System MIBs (built-in)
+
+## Common MIBs
+
+### Standard MIBs
+
+**SNMPv2-MIB** (System traps)
+- Download: http://www.net-snmp.org/docs/mibs/SNMPv2-MIB.txt
+- Traps: coldStart, warmStart, authenticationFailure
+
+**IF-MIB** (Interfaces)
+- Download: http://www.net-snmp.org/docs/mibs/IF-MIB.txt
+- Traps: linkDown, linkUp
+
+**IP-MIB** (IP information)
+- Download: http://www.net-snmp.org/docs/mibs/IP-MIB.txt
+
+**TCP-MIB** (TCP statistics)
+- Download: http://www.net-snmp.org/docs/mibs/TCP-MIB.txt
+
+**UDP-MIB** (UDP statistics)
+- Download: http://www.net-snmp.org/docs/mibs/UDP-MIB.txt
+
+### Vendor MIBs
+
+**Cisco:**
+- CISCO-SMI (base)
+- CISCO-PRODUCTS-MIB
+- CISCO-ENTITY-VENDORTYPE-OID-MIB
+- Download: https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/9226-mibs-9226.html
+
+**HP/HPE:**
+- Download: https://support.hpe.com/
+
+**Dell:**
+- Download: https://www.dell.com/support/
+
+**Juniper:**
+- Download: https://www.juniper.net/documentation/
+
+## Dependency Management
+
+### Understanding IMPORTS
+
+**Example IF-MIB imports:**
+```
+IMPORTS
+    MODULE-IDENTITY, OBJECT-TYPE FROM SNMPv2-SMI
+    DisplayString FROM SNMPv2-TC
+    MODULE-COMPLIANCE FROM SNMPv2-CONF;
+```
+
+**Required dependencies:**
+- SNMPv2-SMI
+- SNMPv2-TC
+- SNMPv2-CONF
+
+### Upload Order
+
+**Correct order:**
+1. Base MIBs (SNMPv2-SMI, SNMPv2-TC, SNMPv2-CONF)
+2. Vendor base (CISCO-SMI)
+3. Specific MIBs (CISCO-PRODUCTS-MIB)
+
+**System MIBs (pre-loaded):**
+- SNMPv2-SMI
+- SNMPv2-TC
+- SNMPv2-CONF
+- SNMPv2-MIB
+- RMON-MIB
+
+### Missing Dependencies
+
+**Error message:**
+```
+Missing dependency: CISCO-SMI
+```
+
+**Solution:**
+1. Download CISCO-SMI
+2. Upload CISCO-SMI first
+3. Re-upload original MIB
+
+## Trap Enumeration
+
+### Viewing Traps
+
+**In MIB list:**
+- Shows trap count per MIB
+- Click MIB → see trap names
+
+**In Trap Library:**
+- All traps from all MIBs
+- Filter by module
+- Click to send
+
+### Trap Types
+
+**NOTIFICATION-TYPE (SMIv2):**
+```
+linkDown NOTIFICATION-TYPE
+    OBJECTS { ifIndex, ifAdminStatus, ifOperStatus }
+    STATUS current
+    DESCRIPTION "Link down trap"
+    ::= { snmpTraps 3 }
+```
+
+**TRAP-TYPE (SMIv1):**
+```
+linkDown TRAP-TYPE
+    ENTERPRISE snmp
+    VARIABLES { ifIndex }
+    DESCRIPTION "Link down trap"
+    ::= 3
+```
+
+## Deleting MIBs
+
+### Delete Single MIB
+
+1. Find MIB in list
+2. Click **Delete** button
+3. Confirm deletion
+4. MIB removed from system
+
+**Note:** Cannot delete if other MIBs depend on it
+
+### Delete All MIBs
+
+1. Click **Delete All** (if available)
+2. Confirm deletion
+3. All uploaded MIBs removed
+4. System MIBs remain
+
+## Reloading MIBs
+
+**After changes:**
+- Upload new version → auto-reloads
+- Delete and re-upload → fresh load
+- Restart backend → reloads all
+
+**Hot reload:**
+- No restart needed
+- Changes immediate
+- MIB Browser updates automatically
+
+## Storage
+
+**MIB files stored:**
+- Location: `/app/data/mibs/`
+- Format: Original text files
+- Persistence: Docker volume
+- Backup: Included in `./install-trishul-snmp.sh backup`
+
+**Compiled MIBs:**
+- Location: `/app/data/mibs/.pysnmp/`
+- Format: Python bytecode
+- Auto-generated by pysmi
+- Can be deleted (will regenerate)
+
+## Troubleshooting
+
+**Upload fails:**
+- Check file format (plain text)
+- Verify SMI syntax
+- Check for missing dependencies
+- Try uploading dependencies first
+
+**Validation errors:**
+- Read error message carefully
+- Check IMPORTS clause
+- Upload base MIBs first (SNMPv2-*)
+- Verify file not corrupted
+
+**MIB not appearing:**
+- Refresh page
+- Check validation succeeded
+- Check browser console for errors
+- Restart backend if needed
+
+**Traps not showing:**
+- Verify MIB has NOTIFICATION-TYPE or TRAP-TYPE
+- Check trap enumeration in MIB details
+- Reload MIB Browser page
+
+**Delete fails:**
+- Check if other MIBs depend on it
+- Delete dependent MIBs first
+- Check logs: `docker logs trishul-snmp-backend`
+
+**Duplicate MIB:**
+- Delete old version first
+- Or upload overwrites automatically
+
+## Best Practices
+
+**Organization:**
+- Upload standard MIBs first
+- Group vendor MIBs together
+- Document custom MIBs
+
+**Naming:**
+- Use standard names (IF-MIB.txt)
+- Avoid spaces in filenames
+- Keep original vendor names
+
+**Backup:**
+```
+# Backup all MIBs
+./install-trishul-snmp.sh backup
+
+# Restore
+./install-trishul-snmp.sh restore backup.tar.gz
+```
+
+**Version control:**
+- Keep MIB files in git repo
+- Document MIB sources
+- Track vendor MIB versions
+
+## Advanced
+
+### Custom MIBs
+
+**Create custom MIB:**
+```
+MY-CUSTOM-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+    MODULE-IDENTITY, OBJECT-TYPE, enterprises FROM SNMPv2-SMI;
+
+myCustomMIB MODULE-IDENTITY
+    LAST-UPDATED "202602100000Z"
+    ORGANIZATION "My Company"
+    CONTACT-INFO "admin@example.com"
+    DESCRIPTION "Custom MIB for testing"
+    ::= { enterprises 99999 }
+
+myCustomObject OBJECT-TYPE
+    SYNTAX INTEGER
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Custom test object"
+    ::= { myCustomMIB 1 }
+
+END
+```
+
+**Upload and use:**
+1. Save as `MY-CUSTOM-MIB.txt`
+2. Upload via MIB Manager
+3. Use OID: `1.3.6.1.4.1.99999.1`
+
+### Bulk Upload
+
+**Upload multiple MIBs:**
+```
+# Copy MIBs to container
+docker cp /path/to/mibs/ trishul-snmp-backend:/app/data/mibs/
+
+# Restart to reload
+docker restart trishul-snmp-backend
+```
+
+### MIB Compilation
+
+**Manual compilation:**
+```
+# Enter container
+docker exec -it trishul-snmp-backend bash
+
+# Compile MIB
+mibdump.py --destination=/app/data/mibs/.pysnmp IF-MIB
+```
+
+## Resources
+
+**MIB repositories:**
+- Net-SNMP: http://www.net-snmp.org/docs/mibs/
+- IANA: https://www.iana.org/assignments/smi-numbers/
+- IETF: https://www.ietf.org/rfc/
+
+**MIB tools:**
+- libsmi: https://www.ibr.cs.tu-bs.de/projects/libsmi/
+- smilint: MIB syntax checker
+- smidump: MIB converter
+
+**Documentation:**
+- RFC 2578: SMIv2 Structure
+- RFC 2579: SMIv2 Textual Conventions
+- RFC 2580: SMIv2 Conformance
+
+## Next Steps
+
+- [MIB Browser Guide](MIB-Browser-Guide) - Explore uploaded MIBs
+- [Trap Manager Guide](Trap-Manager-Guide) - Use MIB traps
+- [Walker Guide](Walker-Guide) - Query MIB objects
+
