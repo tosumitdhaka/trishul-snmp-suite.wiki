@@ -4,6 +4,10 @@ Welcome to the Trishul-SNMP documentation! 🔱
 
 ## 📖 Documentation
 
+### Project Information
+- [Changelog](Changelog) - Version history and release notes
+- [Roadmap](../blob/main/README.md#roadmap) - Upcoming features
+
 ### Getting Started
 - [Installation Guide](Installation-Guide) - Quick setup in 5 minutes
 - [First Steps](First-Steps) - Your first SNMP walk and trap
