@@ -12,223 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Planned
 - SNMPv3 authentication (MD5, SHA, AES encryption)
 - Scheduled SNMP walks with cron-like syntax
-- Email/Slack/Webhook notifications for traps
-- Custom dashboard widgets with drag-and-drop
 - Bulk device management (import/export CSV)
 - Dark mode theme
 - Multi-language support (i18n)
 
 ---
 
-## [1.2.0] - 2026-02-09
+> 📄 Full version-by-version release notes are maintained in
+> [`CHANGELOG.md`](https://github.com/tosumitdhaka/trishul-snmp/blob/main/CHANGELOG.md)
+> in the repository.
 
-### Added - MIB Browser Release 🌳
-
-**MIB Browser (NEW Component):**
-- Interactive tree explorer with dual view modes (module/OID hierarchy)
-- Real-time search by name, numeric OID, or description
-- Smart filtering by module and object type (scalars, tables, notifications)
-- Expandable tree navigation with configurable depth (1-5 levels)
-- Detailed metadata panel with breadcrumb navigation
-- Seamless integration with Walker and Trap Sender (pre-filled data)
-- State persistence across page switches (filters, search, expanded nodes)
-- System MIB detection with visual distinction (loaded vs built-in)
-
-**Trap Enhancements:**
-- Trap Library
-- Browse available traps from all loaded MIBs
-- Auto-populate trap sender from library
-- Filter traps by module
-- Search traps by name
-
-**Performance:**
-- Lazy loading for MIB tree (on-demand children)
-- Debounced search
-- Optimized tree rendering for large MIBs (5000+ objects)
-
-**UI/UX:**
-- Consistent purple theme for MIB Browser
-- Dashboard card for MIB Browser
-- Improved navigation between components
-- Better error messages and validation
-
-### Fixed
-- MIB delete function error handling
-- Trap count consistency across dashboard, manager, and browser
-- OID resolution for system MIBs
-- Tree expansion performance issues
-- State persistence bugs
-
-### Changed
-- Updated dashboard to show 6 components (added Browser)
-- Improved MIB Manager statistics display
-- Enhanced trap manager with library integration
-- Better mobile responsiveness
-
-### Technical
-- Added `/api/mibs/browse/*` endpoints
-- Added `/api/traps/library` endpoint
-- Implemented in-memory caching layer
-- Added SessionStorage for UI state
-- Optimized Docker image size
-
----
-
-## [1.1.7] - 2026-01-15
-
-### Changed - Rebranding
-- Renamed project to **Trishul-SNMP** (from SNMP Studio)
-- Updated all branding, logos, and documentation
-- New project icon (🔱 Trishul)
-- Updated README with new name and description
-
-### Added
-- Contributing guidelines (CONTRIBUTING.md)
-- Code of Conduct (CODE_OF_CONDUCT.md)
-- Issue templates
-- Pull request template
-
-### Improved
-- Documentation structure
-- README clarity and organization
-- Installation instructions
-
----
-
-## [1.1.6] - 2025-12-20
-
-### Added - Data Persistence
-- Docker volume support for persistent data
-- Backup functionality (`./install-trishul-snmp.sh backup`)
-- Restore functionality (`./install-trishul-snmp.sh restore`)
-- Data stored in `/app/data/` (MIBs, sessions, settings)
-
-### Changed
-- Smart GHCR authentication (auto-detects public/private images)
-- Improved installer script with better error handling
-- Updated docker-compose.yml for volume management
-
-### Fixed
-- Data loss on container restart
-- MIB files not persisting
-- Session timeout issues
-
----
-
-## [1.1.5] - 2025-11-10
-
-### Added - Easy Installation
-- One-command installer script (`install-trishul-snmp.sh`)
-- Customizable backend and frontend ports via environment variables
-- Host network mode for dynamic SNMP port handling
-- Improved UI with better navigation
-- Updated app icon
-
-### Changed
-- Simplified installation process
-- Better port configuration
-- Enhanced error messages
-
-### Fixed
-- Port conflict issues
-- Network connectivity problems
-- Docker networking for SNMP
-
----
-
-## [1.1.4] - 2025-10-05
-
-### Changed - UI Improvements
-- Updated visual design
-- Improved color scheme
-- Better button styling
-- Enhanced form layouts
-- Mobile responsiveness improvements
-
-### Fixed
-- UI rendering issues on small screens
-- Button alignment problems
-- Form validation display
-
----
-
-## [1.1.3] - 2025-09-15
-
-### Added - Trap Enhancements
-- Real-time trap display with auto-refresh
-- JSON/CSV export for walk results
-- Trap history with timestamps
-- Source IP display for received traps
-
-### Improved
-- Error handling and logging
-- API response times
-- Trap receiver performance
-
-### Fixed
-- Trap receiver memory leak
-- Walk export formatting issues
-- OID resolution errors
-
----
-
-## [1.1.2] - 2025-08-20
-
-### Added - MIB Features
-- MIB browser with trap enumeration
-- Trap count per MIB
-- MIB statistics (objects, imports, traps)
-- Dependency validation
-
-### Fixed
-- Trap sender varbind issues
-- SNMP walker timeout handling
-- MIB upload validation errors
-
----
-
-## [1.1.1] - 2025-07-10
-
-### Fixed - Simulator Issues
-- SNMP walk simulator response errors
-- OID value type handling
-- Community string validation
-- Port binding conflicts
-
----
-
-## [1.0.0] - 2025-06-01
-
-### Added - Initial Release 🎉
-
-**Core Components:**
-- **SNMP Simulator** - Run SNMP agent on UDP 1061 with custom OIDs
-- **Walker** - Execute SNMP walks with MIB resolution
-- **Trap Manager** - Send and receive SNMP traps
-- **MIB Manager** - Upload and validate MIB files
-- **Settings** - User authentication and preferences
-
-**Features:**
-- Web-based interface (Bootstrap 5)
-- FastAPI backend with automatic API docs
-- Docker containerization
-- Session-based authentication
-- SNMPv1/v2c support
-- MIB parsing with pysmi
-- OID name resolution
-- JSON export for walk results
-
-**Supported Operations:**
-- SNMP GET, GETNEXT, GETBULK
-- SNMP v1/v2c traps
-- MIB upload and validation
-- Custom OID configuration
-
-**Infrastructure:**
-- Docker Compose deployment
-- Nginx frontend server
-- Python 3.11 backend
-- Volume-based data storage
+## Version History Summary
 
 ---
 
@@ -236,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Release Date | Highlights |
 |---------|--------------|------------|
+| **1.2.2** | 2026-02-18 | UI consistency, JS visibility bug fixes, Walk empty state |
+| **1.2.1** | 2026-02-11 | Simulator metrics, Walk history, Trap persistence, UX density |
 | **1.2.0** | 2026-02-09 | MIB Browser, Trap Library, Performance |
 | **1.1.7** | 2026-01-15 | Rebranding to Trishul-SNMP |
 | **1.1.6** | 2025-12-20 | Data persistence, Backup/Restore |
@@ -315,7 +111,7 @@ docker-compose down -v
 
 ## Known Issues
 
-### Current (v1.2.0)
+### Current (v1.2.2)
 - SNMPv3 not yet supported (planned for v1.3.0)
 - SNMP SET operations not available (planned for v1.4.0)
 - IPv6 not supported (planned for v1.5.0)
@@ -326,15 +122,6 @@ docker-compose down -v
 - **SNMP SET:** Use Net-SNMP CLI tools for SET operations
 - **IPv6:** Use IPv4 addresses
 - **Multi-user:** Deploy separate instances per user
-
----
-
-## Release Notes Links
-
-- [v1.2.0 Release Notes](https://github.com/tosumitdhaka/trishul-snmp/releases/tag/v1.2.0)
-- [v1.1.7 Release Notes](https://github.com/tosumitdhaka/trishul-snmp/releases/tag/v1.1.7)
-- [v1.1.6 Release Notes](https://github.com/tosumitdhaka/trishul-snmp/releases/tag/v1.1.6)
-- [All Releases](https://github.com/tosumitdhaka/trishul-snmp/releases)
 
 ---
 
