@@ -23,6 +23,7 @@ Welcome to the Trishul-SNMP documentation! 🔱
 - [Architecture Overview](Architecture-Overview) - System design
 - [API Reference](API-Reference) - REST API documentation
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
+- [WebSocket API](WebSocket.md) - WebSocket documentation 
 
 ### Development
 - [Contributing Guide](../blob/main/CONTRIBUTING.md) - How to contribute
